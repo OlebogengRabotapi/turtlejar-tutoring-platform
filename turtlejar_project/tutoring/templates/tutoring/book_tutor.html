@@ -1,0 +1,28 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Book a Tutor - Turtlejar Tutoring{% endblock %}
+
+{% block content %}
+<h2>Book a Tutor</h2>
+<p>Fill out the form below to book a tutoring session.</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-group">
+    <label for="{{ form.subject.id_for_label }}">Subject:</label>
+    {{ form.subject }}
+  </div>
+  <div class="form-group">
+    <label for="{{ form.tutor.id_for_label }}">Tutor:</label>
+    {{ form.tutor }}
+  </div>
+  <div class="form-group">
+    <label for="{{ form.time.id_for_label }}">Time:</label>
+    {{ form.time }}
+  </div>
+  <div class="form-group">
+    <label for="{{ form.notes.id_for_label }}">Notes:</label>
+    {{ form.notes }}
+  </div>
+  <button type="submit" class="btn">Continue</button>
+</form>
+{% endblock %}

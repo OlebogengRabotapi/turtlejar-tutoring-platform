@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Turtlejar Tutoring{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tutoring/css/style.css' %}?v=1">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Turtlejar Tutoring</h1>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'book_tutor' %}">Book a Tutor</a>
+            <a href="{% url 'my_sessions' %}">My Sessions</a>
+        </div>
+    </nav>
+    <main>
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="success-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Turtlejar Tutoring. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

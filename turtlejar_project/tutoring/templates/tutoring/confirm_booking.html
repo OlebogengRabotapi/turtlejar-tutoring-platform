@@ -1,0 +1,20 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Confirm Booking - Turtlejar Tutoring{% endblock %}
+
+{% block content %}
+<h2>Confirm Booking</h2>
+<p>Please review the details of your booking and confirm.</p>
+<div class="booking-card">
+  <h3>Booking Details</h3>
+  <p><strong>Tutor:</strong> {{ booking.tutor }}</p>
+  <p><strong>Subject:</strong> {{ booking.subject }}</p>
+  <p><strong>Time:</strong> {{ booking.time }}</p>
+  <p><strong>Notes:</strong> {{ booking.notes|default:"None" }}</p>
+</div>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn">Confirm Booking</button>
+  <a href="{% url 'book_tutor' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}
